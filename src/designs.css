@@ -1,0 +1,539 @@
+/*
+ * The Grimoire look (gold colours, rich ornaments, simple corner frames, the
+ * gilded-rule ledge, the magic circle with its unrolled scroll), plus the one
+ * choice Lena is still comparing: data-background on <html> (see src/designs.ts).
+ */
+
+/* ---------- Grimoire: gold on dark leather ---------- */
+
+:root[data-skin='grimoire'] {
+  /* Faded striped wallpaper with small fleurs, shared by the dusty-library backgrounds. */
+  --wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='90' viewBox='0 0 60 90'%3E%3Cpath d='M0 0h30v90H0z' fill='%23c9a44c' fill-opacity='0.025'/%3E%3Cg fill='none' stroke='%23c9a44c' stroke-opacity='0.1' stroke-width='1'%3E%3Cpath d='M45 30c3 5 3 9 0 13-3-4-3-8 0-13zM45 43c4-3 8-2 10 2-4 1-7 0-10-2zM45 43c-4-3-8-2-10 2 4 1 7 0 10-2zM45 43v6'/%3E%3Cpath d='M0 0v90M30 0v90' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+  --bg: #120e0a;
+  --panel: #1f1812;
+  --text: #f0e3c4;
+  --text-muted: #b8a37c;
+  --accent: #c9a44c;
+  --accent-text: #1a1208;
+  --border: #4a3a22;
+  --shelf-wood: #3a3128;
+  --shelf-edge: #c9a44c;
+  --placeholder-bg: linear-gradient(160deg, #3d2c1c, #1a120b);
+  --notice-action: #6b4e14;
+  --heading-font: 'Cinzel', Georgia, serif;
+  --heading-spacing: 0.06em;
+  --glow: rgb(201 164 76 / 10%);
+  --seal: #8e2a22;
+  --seal-text: #f6e4c8;
+  --gold-soft: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+:root[data-skin='grimoire'] .app-header {
+  position: relative;
+  padding: 18px 0 20px;
+  border-bottom: none;
+  background: linear-gradient(
+      to right,
+      transparent,
+      var(--gold-soft) 20%,
+      transparent 46%,
+      transparent 54%,
+      var(--gold-soft) 80%,
+      transparent
+    )
+    bottom / 100% 1px no-repeat;
+}
+
+:root[data-skin='grimoire'] .app-header::after {
+  content: '✦';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  color: var(--accent);
+  text-align: center;
+}
+
+:root[data-skin='grimoire'] .app-header h1 {
+  position: relative;
+  color: var(--accent);
+  text-align: center;
+  font-size: 2.6rem;
+}
+
+:root[data-skin='grimoire'] .app-header h1::before,
+:root[data-skin='grimoire'] .app-header h1::after {
+  content: ' ✦ ';
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+:root[data-skin='grimoire'] .cover:not(.cover-artist) {
+  outline: 1px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+:root[data-skin='grimoire'] .shelf {
+  padding: 16px 18px 6px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--panel) 55%, transparent);
+}
+
+/* A large gold first letter, like an illuminated manuscript */
+:root[data-skin='grimoire'] .section-header h2::first-letter {
+  color: var(--accent);
+  font-size: 1.45em;
+}
+
+/* "To watch" tags as small wax seals */
+:root[data-skin='grimoire'] .planned-tag {
+  border: none;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--seal) 70%, white),
+    var(--seal)
+  );
+  color: var(--seal-text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 50%);
+}
+
+:root[data-skin='grimoire'] .planned-tag::before {
+  content: '✦ ';
+}
+
+:root[data-skin='grimoire'] .library-sidebar button[aria-current='page']:not(.circle-shelf) {
+  background: linear-gradient(to right, var(--accent), color-mix(in srgb, var(--accent) 75%, white));
+}
+
+/* ---------- Frames: simple gold corners on shelves, the sidebar, and pop-ups ---------- */
+
+:root[data-skin='grimoire'] .ornament-frame,
+:root[data-skin='grimoire'] .dialog,
+:root[data-skin='grimoire'] .shelf {
+  --corner: color-mix(in srgb, var(--accent) 70%, transparent);
+  background-image:
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner)),
+    linear-gradient(var(--corner), var(--corner)), linear-gradient(var(--corner), var(--corner));
+  background-repeat: no-repeat;
+  background-size:
+    18px 2px, 2px 18px, 18px 2px, 2px 18px,
+    18px 2px, 2px 18px, 18px 2px, 2px 18px;
+  background-position:
+    0 0, 0 0, 100% 0, 100% 0,
+    0 100%, 0 100%, 100% 100%, 100% 100%;
+}
+
+/* ---------- Backgrounds: the dusty old library ---------- */
+
+/* Every variation puts its colours and beams on <html> and floats dust on a
+   layer between that and the page, so the page itself stays see-through. */
+:root[data-skin='grimoire'] body {
+  background: transparent;
+}
+
+:root[data-skin='grimoire'] body::before {
+  content: '';
+  position: fixed;
+  /* Taller than the window by one loop (1000px), so moving it up never shows an edge. */
+  top: 0;
+  right: 0;
+  bottom: -1000px;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgb(var(--dust-rgb, 255 235 190) / 35%) 0.8px, transparent 1.6px),
+    radial-gradient(circle, rgb(var(--dust-rgb, 255 235 190) / 25%) 1px, transparent 2px);
+  /* Both heights divide 1000px, so after rising 1000px the dust looks exactly as it began. */
+  background-size: 160px 200px, 230px 250px;
+  /*
+   * Moving the whole layer (transform) is done by the graphics chip; sliding its
+   * background, as before, made the browser repaint the entire window every frame.
+   */
+  will-change: transform;
+  animation: dust-drift calc(var(--dust-speed, 60s) * 2.5) linear infinite;
+}
+
+@keyframes dust-drift {
+  to {
+    transform: translateY(-1000px);
+  }
+}
+
+/* Dusty library: soft beams from high windows over faded wallpaper */
+:root[data-background='dusty'] {
+  background:
+    linear-gradient(115deg, transparent 20%, rgb(240 210 150 / 7%) 28%, transparent 36%) fixed,
+    linear-gradient(115deg, transparent 48%, rgb(240 210 150 / 5%) 55%, transparent 62%) fixed,
+    var(--wallpaper)
+      0 0 / 60px 90px,
+    var(--bg);
+}
+
+/* Morning light: warmer, brighter beams and busier dust */
+:root[data-background='morning'] {
+  --dust-speed: 38s;
+  background:
+    radial-gradient(ellipse at 10% -10%, rgb(255 210 140 / 18%), transparent 45%) fixed,
+    linear-gradient(120deg, transparent 12%, rgb(255 215 150 / 12%) 22%, transparent 34%) fixed,
+    linear-gradient(120deg, transparent 38%, rgb(255 215 150 / 8%) 46%, transparent 55%) fixed,
+    linear-gradient(120deg, transparent 62%, rgb(255 215 150 / 5%) 68%, transparent 74%) fixed,
+    var(--wallpaper)
+      0 0 / 60px 90px,
+    #17110b;
+}
+
+:root[data-background='morning'] body::before {
+  background-image:
+    radial-gradient(circle, rgb(255 230 180 / 45%) 0.8px, transparent 1.6px),
+    radial-gradient(circle, rgb(255 230 180 / 35%) 1px, transparent 2px),
+    radial-gradient(circle, rgb(255 240 200 / 25%) 0.6px, transparent 1.2px);
+  background-size: 120px 150px, 180px 210px, 90px 110px;
+}
+
+/* Moonlit stacks: cool silver beams from the other side, sparse slow dust */
+:root[data-background='moonlit'] {
+  --dust-rgb: 210 225 255;
+  --dust-speed: 110s;
+  background:
+    linear-gradient(240deg, transparent 22%, rgb(180 200 240 / 8%) 30%, transparent 38%) fixed,
+    linear-gradient(240deg, transparent 50%, rgb(180 200 240 / 5%) 56%, transparent 62%) fixed,
+    radial-gradient(ellipse at 100% 0%, rgb(160 180 230 / 10%), transparent 50%) fixed,
+    var(--wallpaper)
+      0 0 / 60px 90px,
+    #0f0e10;
+}
+
+/* Window lattice: one broad beam carrying the shadow of a leaded window */
+:root[data-background='lattice'] {
+  background:
+    linear-gradient(115deg, transparent 18%, rgb(240 210 150 / 9%) 26%, rgb(240 210 150 / 9%) 40%, transparent 48%) fixed,
+    var(--wallpaper)
+      0 0 / 60px 90px,
+    var(--bg);
+}
+
+:root[data-background='lattice'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0L40 20 20 40 0 20z' fill='none' stroke='%23000' stroke-opacity='0.55' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 40px 40px;
+  opacity: 0.35;
+  mask-image: linear-gradient(115deg, transparent 20%, black 27%, black 39%, transparent 46%);
+}
+
+/* Candlelit reading room: flickering candle glow in the corners, no daylight */
+:root[data-background='candlelit'] {
+  --dust-rgb: 255 200 140;
+  --dust-speed: 80s;
+  background:
+    var(--wallpaper)
+      0 0 / 60px 90px,
+    #110c08;
+}
+
+:root[data-background='candlelit'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 4% 96%, rgb(255 170 80 / 22%), transparent 30%),
+    radial-gradient(circle at 96% 96%, rgb(255 170 80 / 18%), transparent 28%),
+    radial-gradient(circle at 50% -10%, rgb(255 190 110 / 8%), transparent 45%);
+  /* Only its opacity changes, which the graphics chip handles without repainting. */
+  will-change: opacity;
+  animation: candle-flicker 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes candle-flicker {
+  from {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.88;
+  }
+}
+
+/* Golden hour: a brighter, warmer morning, with sun pouring in */
+:root[data-background='golden'] {
+  --dust-speed: 34s;
+  --dust-rgb: 255 225 160;
+  background:
+    radial-gradient(ellipse at 8% -12%, rgb(255 196 110 / 26%), transparent 50%) fixed,
+    linear-gradient(118deg, transparent 8%, rgb(255 205 130 / 15%) 20%, transparent 33%) fixed,
+    linear-gradient(118deg, transparent 36%, rgb(255 205 130 / 10%) 45%, transparent 55%) fixed,
+    var(--wallpaper) 0 0 / 60px 90px,
+    #1c140b;
+}
+
+/* Midnight archive: nearly dark, one faint cold beam and slow, sparse dust */
+:root[data-background='midnight'] {
+  --dust-rgb: 170 180 210;
+  --dust-speed: 150s;
+  background:
+    linear-gradient(115deg, transparent 30%, rgb(150 165 210 / 3.5%) 37%, transparent 44%) fixed,
+    radial-gradient(ellipse at center, transparent 35%, rgb(0 0 0 / 60%) 100%) fixed,
+    var(--wallpaper) 0 0 / 60px 90px,
+    #07060a;
+}
+
+:root[data-background='midnight'] body::before {
+  opacity: 0.45;
+}
+
+/* Torchlit hall: warm torch glow from both walls, flickering */
+:root[data-background='torchlit'] {
+  --dust-rgb: 255 190 120;
+  --dust-speed: 70s;
+  background:
+    var(--wallpaper) 0 0 / 60px 90px,
+    #120b06;
+}
+
+:root[data-background='torchlit'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 45% at 0% 38%, rgb(255 140 50 / 26%), transparent 70%),
+    radial-gradient(ellipse 30% 45% at 100% 38%, rgb(255 140 50 / 22%), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgb(255 120 40 / 10%), transparent 55%);
+  /* Only its opacity changes, which the graphics chip handles without repainting. */
+  will-change: opacity;
+  animation: torch-flicker 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes torch-flicker {
+  0% {
+    opacity: 0.78;
+  }
+  30% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.86;
+  }
+  80% {
+    opacity: 0.97;
+  }
+  100% {
+    opacity: 0.82;
+  }
+}
+
+/* The Atmosphere picker at the bottom of the sidebar */
+.atmosphere-picker {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.library-sidebar .atmosphere-toggle {
+  display: inline-block;
+  width: auto;
+  padding: 4px 0;
+  background: none;
+  color: var(--text-muted);
+}
+
+.library-sidebar .atmosphere-toggle:hover {
+  color: var(--accent);
+}
+
+.atmosphere-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.library-sidebar .atmosphere-choices button {
+  justify-content: center;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.library-sidebar .atmosphere-choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Shelf ledge: the gilded rule under each row of covers ---------- */
+
+/* Gilded rule: no wood, just a fine gold line with a star at its centre */
+:root[data-skin='grimoire'] .shelf-items {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' preserveAspectRatio='xMidYMin meet'%3E%3Cpath d='M6 0l1.5 4.5L12 6 7.5 7.5 6 12 4.5 7.5 0 6l4.5-1.5z' fill='%23c9a44c'/%3E%3C/svg%3E")
+      50% calc(var(--item-h) + var(--ledge-gap) - 5px) / 12px var(--row-height) repeat-y,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--item-h) + var(--ledge-gap)),
+      color-mix(in srgb, var(--accent) 55%, transparent) calc(var(--item-h) + var(--ledge-gap)),
+      color-mix(in srgb, var(--accent) 55%, transparent) calc(var(--item-h) + var(--ledge-gap) + 1px),
+      transparent calc(var(--item-h) + var(--ledge-gap) + 1px),
+      transparent var(--row-height)
+    );
+}
+
+/* ---------- Magic circle sidebar ---------- */
+
+.circle-stage {
+  position: relative;
+  width: 220px;
+  height: 236px;
+  margin: 6px auto 0;
+}
+
+.circle-ring {
+  position: absolute;
+  top: 18px;
+  left: 10px;
+  width: 200px;
+  height: 200px;
+  color: var(--accent);
+  opacity: 0.55;
+}
+
+.circle-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.library-sidebar button.circle-node {
+  position: absolute;
+  top: 118px;
+  left: 110px;
+  display: inline-block;
+  width: auto;
+  max-width: 84px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-family: var(--heading-font);
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Favourites sits still in the middle, lit like a chosen section while open */
+.library-sidebar button.circle-center {
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.library-sidebar button.circle-node[aria-current] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 14px var(--gold-soft, rgb(201 164 76 / 60%));
+}
+
+.circle-shelves {
+  margin: 4px 0 0 !important;
+}
+
+/* Unrolled scroll: shelves written on parchment between two rods */
+.circle-shelves-scroll {
+  position: relative;
+  margin-top: 14px !important;
+  padding: 9px 12px !important;
+  border-radius: 2px;
+  background: linear-gradient(to right, #b9a37a, #e4d3ad 12%, #e9dab6 50%, #e4d3ad 88%, #b9a37a);
+  color: #2b1d10;
+}
+
+.circle-shelves-scroll::before,
+.circle-shelves-scroll::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to bottom, #8a6a3a, #4a3418);
+}
+
+.circle-shelves-scroll::before {
+  top: -5px;
+}
+
+.circle-shelves-scroll::after {
+  bottom: -5px;
+}
+
+/* The scroll unrolls downward from its top rod when switching sections: the
+   paper's one grid row grows from nothing to its full height, pushing the
+   bottom rod down with it. */
+.scroll-paper {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.scroll-paper > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.unfurl .scroll-paper {
+  animation: scroll-unroll 0.55s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+@keyframes scroll-unroll {
+  from {
+    grid-template-rows: 0fr;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unfurl .scroll-paper {
+    animation: none;
+  }
+}
+
+.library-sidebar .circle-shelves-scroll button.circle-shelf {
+  color: #2b1d10;
+  font-family: var(--heading-font);
+  font-size: 0.85rem;
+  border-bottom: 1px dashed rgb(43 29 16 / 25%);
+  border-radius: 0;
+}
+
+.library-sidebar .circle-shelves-scroll li:last-child button.circle-shelf {
+  border-bottom: none;
+}
+
+.library-sidebar .circle-shelves-scroll button.circle-shelf:hover {
+  background: rgb(43 29 16 / 8%);
+}
+
+.library-sidebar .circle-shelves-scroll button.circle-shelf[aria-current='page'] {
+  background: rgb(142 42 34 / 15%);
+  color: #6e1d16;
+}

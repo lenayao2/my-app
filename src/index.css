@@ -1,0 +1,77 @@
+:root {
+  /* Walnut: charcoal, dark wood shelves, a soft sage accent. */
+  --bg: #161412;
+  --panel: #211d1a;
+  --text: #ece6dd;
+  --text-muted: #a69c90;
+  --accent: #a3bb98;
+  --accent-text: #161412;
+  --planned: #a9b8d2;
+  --star: #d9b36c;
+  --favourite: #e09a9a;
+  --danger: #e08a7a;
+  --danger-bg: rgb(224 138 122 / 12%);
+  --border: #352f2a;
+  --heading-font: Georgia, 'Times New Roman', serif;
+  --heading-spacing: 0;
+  --shelf-wood: #4a3626;
+  --shelf-edge: #2a1e15;
+  --ledge-height: 10px;
+  --cover-w: 140px;
+  --cover-h: 210px;
+  --placeholder-bg: linear-gradient(160deg, #3b2d23, #211a15);
+  --placeholder-text: #ece6dd;
+  /* A tight blur: cheap for Safari to draw on every cover (it was 0 8px 18px). */
+  --cover-shadow: 0 4px 8px rgb(0 0 0 / 55%);
+  --backdrop: rgb(0 0 0 / 65%);
+  --notice-bg: #ece6dd;
+  --notice-text: #161412;
+  --notice-action: #4d6b45;
+}
+
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: var(--heading-spacing);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

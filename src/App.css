@@ -1,0 +1,2942 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px 96px;
+}
+
+/* Header */
+
+.app {
+  max-width: 1360px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  color: var(--text);
+}
+
+/* Layout: the shelf on the left, the library sidebar on the right */
+
+main.with-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 32px;
+  align-items: start;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+.library-sidebar {
+  position: sticky;
+  /* Stays beside the shelf while scrolling. */
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  margin-top: 28px;
+  padding: 16px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--panel);
+}
+
+.library-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-sidebar button:not(.primary-button, .secondary-button, .text-button) {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.library-sidebar button:not(.primary-button, .secondary-button, .text-button):hover {
+  background: var(--bg);
+}
+
+.library-sidebar button[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.sidebar-group + .sidebar-group {
+  margin-top: 14px;
+}
+
+.sidebar-section-name {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-family: var(--heading-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-empty {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.sidebar-count {
+  opacity: 0.7;
+}
+
+/* + New shelf and + New section share one line; an open name box takes the whole line */
+.sidebar-add-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.library-sidebar .sidebar-add-line .add-name-button {
+  width: auto;
+  padding: 4px 2px;
+}
+
+.sidebar-add-line .add-name-form {
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+}
+
+.sidebar-add-line .add-name-form input {
+  flex: 1 1 100%;
+}
+
+/* On narrow windows the sidebar sits above the shelf and scrolls away with the page.
+   This must come after the .library-sidebar rule above, or it gets overridden. */
+@media (width < 900px) {
+  main.with-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library-sidebar {
+    order: -1;
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+}
+
+.primary-button {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--accent);
+}
+
+.text-button {
+  padding: 6px 8px;
+  border: none;
+  background: none;
+  color: var(--accent);
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.text-button.danger {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.icon-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.icon-button:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Names that can be renamed or added */
+
+.editable-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rename-input,
+.add-name-form input {
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.rename-input-h2 {
+  font-size: 1.6rem;
+  font-family: var(--heading-font);
+}
+
+.rename-input-h3 {
+  font-size: 1.2rem;
+  font-family: var(--heading-font);
+}
+
+.rename-input-h4 {
+  font-size: 1.1rem;
+  font-family: var(--heading-font);
+}
+
+.add-name-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.add-name-button {
+  font-weight: 600;
+}
+
+/* Section and shelves */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 8px;
+}
+
+.section-header h2 {
+  font-size: 1.8rem;
+}
+
+.empty-section,
+.empty-library {
+  color: var(--text-muted);
+}
+
+.empty-library {
+  text-align: center;
+  padding: 64px 0;
+}
+
+.empty-library h2 {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.shelf {
+  margin: 24px 0 36px;
+}
+
+.shelf-header {
+  /* In front of the first row of cards, whose boxes reach up behind it (see .shelf-slot). */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.shelf-header h3 {
+  font-size: 1.25rem;
+}
+
+.shelf-items {
+  /* Covers stand a little above the ledge so they never touch its trim line. */
+  --item-h: var(--cover-h);
+  --ledge-gap: 14px;
+  --row-height: calc(var(--item-h) + 122px);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+  /* One wooden ledge under each row of covers (a variable so themes can add to it). */
+  --ledge: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--item-h) + var(--ledge-gap)),
+    var(--shelf-edge) calc(var(--item-h) + var(--ledge-gap)),
+    var(--shelf-edge) calc(var(--item-h) + var(--ledge-gap) + 1px),
+    var(--shelf-wood) calc(var(--item-h) + var(--ledge-gap) + 1px),
+    color-mix(in srgb, var(--shelf-wood) 60%, black)
+      calc(var(--item-h) + var(--ledge-gap) + var(--ledge-height)),
+    transparent calc(var(--item-h) + var(--ledge-gap) + var(--ledge-height)),
+    transparent var(--row-height)
+  );
+  background: var(--ledge);
+}
+
+/* Artists are round pictures, so their row is shorter. */
+.shelf-items.holds-artists {
+  --item-h: var(--cover-w);
+}
+
+.shelf-items > li {
+  height: var(--row-height);
+}
+
+.shelf-items > .shelf-slot {
+  height: calc(var(--row-height) + var(--slot-reach));
+}
+
+/* The whole title line (title and heart) sits below the ledge, so the heart never crosses it. */
+.shelf-items .item-title-row {
+  /* Just below the ledge, like a label on its edge; the gap above the ledge stays for the covers. */
+  margin-top: calc(var(--ledge-gap) + var(--ledge-height));
+}
+
+.shelf-items .item-title {
+  margin-top: 0;
+}
+
+.shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.segmented button {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.sort-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.sort-select select {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.filter-empty {
+  align-self: center;
+  max-width: 180px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Items */
+
+.shelf-slot {
+  position: relative;
+  /*
+   * Each slot reaches halfway into the gaps either side of its cover (padding,
+   * cancelled out by the negative margin), so there's nowhere between covers
+   * that a drag can't land, and room for the drop line and a series' stack.
+   */
+  flex: 0 0 calc(var(--cover-w) + 20px);
+  padding: 0 10px;
+  margin: 0 -10px;
+  /*
+   * The same reach upward, so the cover's gold rim, its hover lift, and the
+   * search glow aren't cut off at the top (a card draws nothing outside its
+   * box; see below). It fits in the empty space under the row above, so it
+   * never covers that row's buttons, and nothing moves.
+   */
+  --slot-reach: 32px;
+  padding-top: var(--slot-reach);
+  margin-top: calc(-1 * var(--slot-reach));
+  /*
+   * Cards off screen aren't drawn at all, and a card's own changes (a hover
+   * lift, a heart turning red) only redraw that card, not the whole shelf.
+   * That kept long shelves (100+ covers) from lagging in Safari. The size is
+   * a stand-in until a card has been drawn once; then its real size is used.
+   */
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cover-w) 320px;
+}
+
+.shelf-slot.reorderable {
+  cursor: grab;
+}
+
+/*
+ * The cover picture never takes the mouse itself (the card around it does),
+ * so Safari's Live Text can't select words printed on a cover mid-drag.
+ */
+.shelf-slot .cover {
+  pointer-events: none;
+}
+
+.shelf-slot.dragging {
+  opacity: 0.4;
+}
+
+/* A line showing where a dragged cover will land. */
+.shelf-slot.drop-before::before,
+.shelf-slot.drop-after::after {
+  content: '';
+  position: absolute;
+  top: var(--slot-reach);
+  width: 3px;
+  height: var(--cover-h);
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.shelf-slot.drop-before::before {
+  left: 0;
+}
+
+.shelf-slot.drop-after::after {
+  right: 0;
+}
+
+/* Dropping on the middle of a cover puts the dragged one into its series. */
+/* :root raises it above the Grimoire look's thin gold frame on every cover. */
+:root .shelf-slot.drop-into .cover:not(.cover-artist) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.drop-into-label {
+  position: absolute;
+  top: calc(var(--slot-reach) + var(--cover-h) / 2);
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  /* Drops land on the card under it, not on the label. */
+  pointer-events: none;
+}
+
+.item-card {
+  position: relative;
+  width: var(--cover-w);
+  padding-bottom: 8px;
+}
+
+.cover {
+  display: block;
+  width: var(--cover-w);
+  height: var(--cover-h);
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: var(--cover-shadow);
+}
+
+.cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-size: 1.05rem;
+  color: var(--placeholder-text);
+  background: var(--placeholder-bg);
+  overflow: hidden;
+}
+
+.delete-item {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgb(0 0 0 / 65%);
+  color: var(--text);
+  opacity: 0;
+}
+
+.item-card:hover .delete-item,
+.delete-item:focus-visible {
+  opacity: 1;
+}
+
+.delete-item:hover {
+  background: var(--danger);
+  color: var(--accent-text);
+}
+
+.item-title {
+  margin: 10px 0 4px;
+  font-weight: 600;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+.planned-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  color: var(--planned);
+  font-size: 0.75rem;
+}
+
+
+
+
+
+.add-item-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: var(--cover-w);
+  height: var(--cover-h);
+  border: 2px dashed var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+}
+
+.add-item-tile:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.add-item-tile-artist {
+  height: var(--cover-w);
+  border-radius: 50%;
+}
+
+.add-plus {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Add item dialog */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--backdrop);
+}
+
+.dialog {
+  width: min(640px, 100%);
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.dialog h2 {
+  margin-bottom: 16px;
+}
+
+.dialog-body {
+  display: flex;
+  gap: 24px;
+}
+
+.dialog-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.dialog-fields input,
+.dialog-fields select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.dialog-fields input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row label {
+  flex: 1;
+}
+
+/* The favourite heart in the add form lines up with the bottom of the dropdowns. */
+.field-row .favourite-button {
+  align-self: flex-end;
+  flex: none;
+}
+
+.optional {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.cover-preview .cover-placeholder {
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Messages */
+
+.banner {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.banner-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+}
+
+.notice-area {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+}
+
+.notice .text-button {
+  color: var(--notice-action);
+  font-weight: 700;
+}
+
+/* Artist cards and pages */
+
+.cover-artist {
+  height: var(--cover-w);
+  border-radius: 50%;
+}
+
+.item-card-artist {
+  text-align: center;
+}
+
+.item-card-artist .item-title-row {
+  justify-content: center;
+}
+
+.cover-button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 4px;
+}
+
+.item-card-artist .cover-button {
+  border-radius: 50%;
+}
+
+.cover-button:hover .cover {
+  transform: translateY(-4px);
+  transition: transform 0.15s;
+}
+
+.item-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.dialog-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.back-button {
+  margin: 24px 0 8px;
+  padding-left: 0;
+  color: var(--text-muted);
+}
+
+.artist-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.artist-picture {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--cover-shadow);
+  font-size: 2.6rem;
+}
+
+.artist-heading h2 {
+  font-size: 2rem;
+}
+
+.artist-heading .text-button.danger {
+  padding: 6px 0;
+}
+
+.artist-links h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.link-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.link-chip {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.link-chip a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-chip a:hover {
+  text-decoration: underline;
+}
+
+.add-link-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.add-link-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.add-link-form input:first-child {
+  flex: 1 1 320px;
+}
+
+.add-link-form .field-error {
+  flex-basis: 100%;
+}
+
+.shelf h4 {
+  font-size: 1.1rem;
+}
+
+/* Title suggestions in the add form */
+
+/* The title box and its suggestions, which float over the fields below instead of pushing them. */
+.title-field {
+  position: relative;
+}
+
+.title-suggestions {
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+}
+
+.title-suggestions ul {
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+
+.suggestion:hover,
+.suggestion:focus-visible {
+  background: var(--bg);
+}
+
+.suggestion img,
+.suggestion-no-cover {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 48px;
+  border-radius: 3px;
+  object-fit: cover;
+  background: var(--placeholder-bg);
+}
+
+.suggestion-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.suggestion-title {
+  color: var(--text);
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggestion-meta,
+.suggestion-note {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.suggestion-note {
+  margin: 0;
+  padding: 8px 10px;
+}
+
+/* Favourites */
+
+.favourite-button {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.favourite-corner {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%);
+  color: var(--text);
+  font-size: 1.1rem;
+  opacity: 0;
+}
+
+.item-card:hover .favourite-corner,
+.favourite-corner:focus-visible,
+.favourite-corner.is-favourite {
+  opacity: 1;
+}
+
+.item-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.favourite-inline {
+  flex: 0 0 auto;
+  margin-top: 0;
+  padding: 2px 0 2px 4px;
+  font-size: 1.05rem;
+  opacity: 0;
+}
+
+.item-card:hover .favourite-inline,
+.favourite-inline:focus-visible,
+.favourite-inline.is-favourite {
+  opacity: 1;
+}
+
+.favourite-inline:hover {
+  color: var(--favourite);
+}
+
+.favourite-corner:hover {
+  color: var(--favourite);
+}
+
+.favourite-button.is-favourite {
+  color: var(--favourite);
+}
+
+.favourite-labelled {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+
+.favourite-labelled span {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.favourite-labelled:hover {
+  border-color: var(--favourite);
+}
+
+.artist-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.shelf-origin {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.empty-favourites {
+  padding: 48px 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-favourites p:first-child {
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+/* Star ratings */
+
+.stars {
+  display: inline-flex;
+  position: relative;
+}
+
+.stars-small {
+  margin-top: 2px;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.stars-large {
+  font-size: 1.9rem;
+  letter-spacing: 2px;
+}
+
+.star {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.star-empty {
+  color: var(--border);
+}
+
+.star-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: var(--star);
+}
+
+/* Ten invisible buttons laid over the five stars: a left and right half each. */
+.star-hit-areas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.star-hit-areas button {
+  flex: 1;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.star-hit-areas button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.star-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.star-input-label {
+  /* Wide enough for "Not rated" and "4.5 / 5", so hovering the stars doesn't shift anything. */
+  min-width: 4.5em;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.rating-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Item detail pop-up */
+
+.item-detail {
+  position: relative;
+  width: min(680px, 100%);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.item-detail-body {
+  display: flex;
+  gap: 28px;
+}
+
+.item-detail-cover-column {
+  display: flex;
+  flex: 0 0 200px;
+  flex-direction: column;
+  gap: 6px;
+  /* Stays the cover's width even when a menu under it holds a long title. */
+  min-width: 0;
+}
+
+.item-detail-cover {
+  width: 200px;
+  height: 300px;
+}
+
+.item-detail-info {
+  /* Always fill the space beside the cover, so nothing inside resizes with its text. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.item-detail-info h2 {
+  margin: 0 32px 0 0;
+  font-size: 1.7rem;
+}
+
+.item-detail-type {
+  margin: -12px 0 0;
+  color: var(--text-muted);
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.detail-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.detail-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media (width < 640px) {
+  .app {
+    padding: 16px 16px 96px;
+  }
+
+  .dialog-body,
+  .item-detail-body {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+}
+
+/* Personal notes in the item pop-up */
+
+.detail-notes {
+  align-self: stretch;
+}
+
+.detail-notes textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.detail-notes textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.detail-note-status {
+  min-height: 1.1em;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Writing a note while adding an item */
+
+.dialog-fields textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.add-note-link {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+/* Backing up and restoring, at the bottom of the sidebar */
+
+.sidebar-backup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.library-sidebar .sidebar-backup .text-button {
+  display: inline-block;
+  width: auto;
+  padding: 4px 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.library-sidebar .sidebar-backup .text-button:hover {
+  color: var(--accent);
+}
+
+.sidebar-restore input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Stars or "To watch" on the left, the favourite heart at the right end */
+.item-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.item-meta-row .stars-small,
+.item-meta-row .planned-tag {
+  margin-top: 0;
+}
+
+.item-meta-row .favourite-inline {
+  margin-left: auto;
+  padding: 2px 0 2px 4px;
+}
+
+/* Renaming an item in its pop-up: keep the box clear of the close button */
+.item-detail-info .rename-input {
+  width: calc(100% - 36px);
+}
+
+.item-detail-info .editable-name {
+  margin-right: 32px;
+}
+
+.item-detail-info .editable-name h2 {
+  margin-right: 0;
+}
+
+/* Changing an item's cover or link from its pop-up */
+.edit-link-button {
+  align-self: flex-start;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+
+.edit-link-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.edit-link-form input,
+.item-detail-type-picker,
+.series-picker {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.edit-link-form input {
+  width: 100%;
+}
+
+.edit-link-form input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.edit-link-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.item-detail-type-picker {
+  align-self: flex-start;
+  margin: -12px 0 0;
+}
+
+/* Customizing a shelf's types: a small panel under the shelf header */
+.shelf-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.shelf-types-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.shelf-type-note {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+.shelf-type-remove {
+  padding: 0 4px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.shelf-types-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.shelf-types-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.shelf-types-add input {
+  width: 140px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.shelf-types-add input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.shelf-types-add .field-error {
+  flex-basis: 100%;
+}
+
+/* The ⋯ menu beside shelf and section names, for rarer actions like deleting */
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.more-menu {
+  position: relative;
+}
+
+.more-menu-button {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.more-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+.more-menu-item {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.more-menu-item:hover {
+  background: var(--panel);
+}
+
+.more-menu-item.danger {
+  color: var(--danger);
+}
+
+.shelf-types-done {
+  margin-left: auto;
+}
+
+/* ---------- References: folders inside folders, images in a Pinterest grid ---------- */
+
+.references {
+  position: relative;
+  min-height: 320px;
+  padding: 16px 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.references.dropping {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.folder-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.folder-path .text-button {
+  padding: 2px 4px;
+}
+
+.folder-path [aria-current='page'] {
+  padding: 2px 4px;
+  color: var(--text);
+}
+
+.folder-path-divider {
+  margin: 0 2px;
+}
+
+.references-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 16px;
+}
+
+.references-header h3 {
+  font-size: 1.25rem;
+}
+
+.references-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-button {
+  position: relative;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.upload-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.upload-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.folder-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.folder-tile {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.folder-tile:hover {
+  border-color: var(--accent);
+}
+
+.folder-open {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  min-width: 0;
+  padding: 10px 4px 10px 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.folder-icon {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 1.4rem;
+}
+
+.folder-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-count {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.folder-rename {
+  flex: 1;
+  padding: 8px;
+}
+
+.folder-rename input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.references-empty {
+  margin: 40px 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* The app deals images into columns itself (see ReferenceGrid), so each keeps its shape. */
+.reference-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reference-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reference-card button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.reference-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A thin outline rather than brightening, which makes Safari repaint while scrolling. */
+.reference-card button:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.reference-missing {
+  display: block;
+  padding: 40px 10px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.reference-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 65%);
+  color: #f3e6c4;
+  font-size: 0.72rem;
+}
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 55%);
+  color: var(--accent);
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+/* The large view: the image on the left, its details on the right */
+.reference-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr);
+  gap: 24px;
+  width: min(1200px, 100%);
+  max-height: calc(100vh - 32px);
+}
+
+.reference-dialog-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.reference-dialog-image img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 80px);
+  border-radius: 6px;
+}
+
+/*
+ * Only the details scroll if they get long; the image stays put. A scrolling
+ * area cuts off whatever pokes past its edges, so the padding gives focus
+ * rings room to show, and the matching negative margin keeps everything in place.
+ */
+.reference-dialog-details {
+  min-height: 0;
+  max-height: calc(100vh - 72px);
+  margin: -6px;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.reference-dialog-details h2 {
+  margin-right: 36px;
+  overflow-wrap: anywhere;
+}
+
+.reference-dialog-details .detail-field {
+  margin-bottom: 14px;
+}
+
+/* Source on top; Tags and Folders side by side under it; notes and buttons below */
+.reference-dialog-columns {
+  display: grid;
+  grid-template-areas:
+    'source .'
+    'tags folders';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 20px;
+}
+
+.reference-field-source {
+  grid-area: source;
+}
+
+.reference-field-tags {
+  grid-area: tags;
+}
+
+.reference-field-folders {
+  grid-area: folders;
+}
+
+@media (width < 760px) {
+  .reference-dialog-columns {
+    grid-template-areas:
+      'source'
+      'tags'
+      'folders';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reference-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .reference-dialog-image img {
+    max-height: 50vh;
+  }
+
+  .reference-dialog-details {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+.reference-folders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reference-folders li {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.folder-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.folder-select:disabled {
+  opacity: 0.5;
+}
+
+.reference-dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Dragging images onto folders, selecting several, and asking "are you sure?" in place */
+.folder-tile.drop-target,
+.folder-path .drop-target {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.folder-tile.drop-target .folder-open,
+.folder-tile.drop-target .folder-count {
+  color: var(--accent-text);
+}
+
+.folder-tile-asking {
+  padding: 8px 10px;
+  border-color: var(--danger);
+}
+
+.folder-tile-asking .inline-confirm {
+  flex-wrap: wrap;
+}
+
+.reference-card button[draggable='true'] {
+  cursor: grab;
+}
+
+.reference-grid:not(.selecting) .reference-card button {
+  cursor: zoom-in;
+}
+
+.reference-grid.selecting .reference-card button {
+  cursor: pointer;
+}
+
+.reference-card.selected button,
+.reference-card.selected button:hover {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.reference-check {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #f3e6c4;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 45%);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.reference-card.selected .reference-check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.selection-bar {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.9rem;
+}
+
+.selection-count {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.inline-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.inline-confirm-question {
+  color: var(--text);
+}
+
+.danger-button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 600;
+}
+
+.inline-confirm .secondary-button {
+  padding: 6px 12px;
+}
+
+/* The picture under the mouse while dragging several images, with a "+2" */
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 140px;
+  pointer-events: none;
+}
+
+.drag-ghost img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.drag-ghost span {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Tags on a reference image */
+.reference-tags,
+.chosen-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.reference-tags li,
+.chosen-tags li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 2px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.reference-tag-remove {
+  width: 22px;
+  height: 22px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.reference-tag-new {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reference-tag-new input {
+  flex: 1 1 160px;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+/* Finding by tag: the chosen tags, and tags in the large view that jump to their images */
+.chosen-tags {
+  margin-bottom: 16px;
+}
+
+.chosen-tags li {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.chosen-tags .reference-tag-remove {
+  color: var(--accent-text);
+}
+
+.reference-tag-find {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reference-tag-find:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* The Atmosphere picker and the rain switch share a line in the sidebar */
+.sidebar-ambience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.library-sidebar .ambience-toggle {
+  width: auto;
+  padding: 4px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.library-sidebar .ambience-toggle[aria-pressed='true'] {
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Searching the library ---------- */
+
+.library-sidebar button.sidebar-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.library-sidebar button.sidebar-search:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.sidebar-search kbd,
+.search-hint {
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+.sidebar-search kbd {
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* The pop-up sits near the top, like a command palette, so results have room below. */
+.search-backdrop {
+  align-items: flex-start;
+  padding-top: 12vh;
+}
+
+.search-dialog {
+  width: min(620px, 100%);
+  max-height: 72vh;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.search-empty {
+  margin: 16px 4px 4px;
+  color: var(--text-muted);
+}
+
+.search-group h3 {
+  margin: 16px 4px 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.search-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.search-result.active {
+  background: var(--panel);
+  outline: 1px solid var(--accent);
+}
+
+.search-result-picture {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 44px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.search-result-blank {
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.search-result-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-result-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-where {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.search-hint {
+  margin: 14px 4px 0;
+}
+
+/* The All images tile looks a little different from the folders beside it */
+.folder-tile.all-images-tile {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.all-images-tile .folder-name {
+  color: var(--accent);
+}
+
+.search-result-why {
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tick boxes for shelves where an item can have several types, like game genres */
+.type-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.type-checkboxes legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* More specific than the form's own label and input styles, which stack and pad them. */
+.type-checkboxes .type-checkbox {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.type-checkboxes .type-checkbox input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+/* Uploading your own cover picture */
+.cover-upload-button,
+.dialog-fields .cover-upload-button {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cover-upload-button::before {
+  content: '⬆ ';
+}
+
+.cover-upload-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cover-upload-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cover-remove {
+  align-self: flex-start;
+  padding: 4px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* An artist's picture with its upload / link / remove choices underneath */
+.artist-picture-column {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.artist-picture-column .cover-controls {
+  align-items: center;
+}
+
+/* Choosing what a new shelf holds */
+.shelf-holds {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.85rem;
+}
+
+.shelf-holds-label {
+  color: var(--text-muted);
+}
+
+.shelf-holds label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.shelf-holds input {
+  accent-color: var(--accent);
+}
+
+/* Finding references by colour: a row of swatches, and an image's own colour dots */
+/* The Find by colour pop-down floats under its button */
+.colour-finder {
+  position: relative;
+}
+
+/* Looks like the Find by tag dropdown beside it (both use .folder-select). */
+.colour-finder-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* The two "find" controls share one height; browsers size dropdowns and buttons differently. */
+.references-actions .folder-select,
+.references-actions .colour-finder-button {
+  box-sizing: border-box;
+  height: 2.2em;
+  font-size: 1rem;
+}
+
+.colour-finder-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.colour-swatches {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6, 20px);
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+.colour-finder-clear {
+  grid-column: 1 / -1;
+  padding: 2px 0 0;
+  font-size: 0.8rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.colour-swatch,
+.colour-dot {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.colour-swatch:hover,
+.colour-dot:hover {
+  transform: scale(1.15);
+}
+
+.colour-swatch[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.colour-dots {
+  display: flex;
+  gap: 6px;
+  margin: -6px 0 14px;
+}
+
+/* A full-size cover loading out of sight in an item's pop-up */
+.cover-preload {
+  display: none;
+}
+
+/* The add form's note when the same title is already in the library */
+.duplicate-note {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.duplicate-note .text-button {
+  padding: 0;
+  font-weight: 600;
+}
+
+/* The walk-in library: the 3D hall fills the window, above the normal view */
+
+.walk-in-button {
+  font-family: var(--heading-font);
+  letter-spacing: 0.04em;
+}
+
+.walk-in-hall {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: #120c08;
+  color: #e9dcc0;
+}
+
+.hall-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.hall-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--heading-font);
+  font-size: 1.3rem;
+}
+
+.hall-waiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgb(18 12 8 / 55%);
+}
+
+.hall-continue {
+  padding: 16px 32px;
+  border: 1px solid #a4844f;
+  border-radius: 10px;
+  background: rgb(18 12 8 / 85%);
+  color: #f0dfb8;
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+}
+
+.hall-continue:hover {
+  background: rgb(60 40 22 / 90%);
+}
+
+.hall-leave {
+  padding: 8px 16px;
+  border: 1px solid #a4844f;
+  border-radius: 8px;
+  background: rgb(18 12 8 / 75%);
+  color: #e9dcc0;
+  font-family: var(--heading-font);
+}
+
+.hall-leave:hover {
+  background: rgb(60 40 22 / 85%);
+}
+
+.hall-speed {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hall-hint,
+.hall-aimed-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgb(18 12 8 / 75%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hall-hint {
+  bottom: 24px;
+  animation: hall-hint-fade 1s ease 5s forwards;
+}
+
+/* The hint stays readable for a few seconds after walking in, then fades to faint. */
+@keyframes hall-hint-fade {
+  to {
+    opacity: 0.3;
+  }
+}
+
+.hall-aimed-title {
+  bottom: 72px;
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+}
+
+.hall-aim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #f3e3bd;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
+  pointer-events: none;
+}
+
+/*
+ * A series on a shelf: the edges of two more cards peek out to the right of
+ * its cover, each a little shorter, so nothing reaches up towards the shelf above.
+ */
+.series-stack .cover {
+  box-shadow:
+    8px 0 0 -4px #2a1f14,
+    8px 0 0 -3px color-mix(in srgb, var(--accent) 70%, transparent),
+    16px 0 0 -7px #1f170f,
+    16px 0 0 -6px color-mix(in srgb, var(--accent) 40%, transparent),
+    var(--cover-shadow);
+}
+
+/* A long title in the series menu mustn't stretch it past the pop-up. */
+.detail-field select {
+  max-width: 100%;
+}
+
+.series-progress {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--placeholder-bg);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.detail-series {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+}
+
+/* Type and favourite share one row in the item pop-up. */
+.item-detail-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.item-detail-tagline .item-detail-type,
+.item-detail-tagline .item-detail-type-picker {
+  margin: 0;
+}
+
+/* The favourite button normally sits at the top of its column; here it centres on the type's row. */
+.item-detail-tagline > * {
+  align-self: center;
+}
+
+/* The link sits under the cover, spaced apart from its buttons. */
+.item-detail-cover-column .detail-field {
+  margin-top: 18px;
+}
+
+.series-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  margin: 16px 0 0;
+  padding: 0;
+  /* Scrolls up and down only: a few pixels of decoration mustn't add a sideways scrollbar. */
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.series-dialog {
+  position: relative;
+}
+
+.series-entry {
+  display: grid;
+  /* minmax(0, …) lets a long title wrap rather than push the row past the pop-up. */
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.series-entry-open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.series-entry-open:hover {
+  background: var(--placeholder-bg);
+}
+
+.series-entry-cover.cover {
+  width: 48px;
+  height: 72px;
+  font-size: 0.6rem;
+  padding: 4px;
+}
+
+.series-entry-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.series-entry-done {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.series-entry-actions {
+  display: grid;
+  /* Fixed, narrow columns, so every row's buttons line up and the entry gets the room. */
+  grid-template-columns: 32px 32px auto 32px;
+  align-items: center;
+  gap: 2px;
+}
+
+.series-cover-toggle {
+  color: var(--text-muted);
+}
+
+.series-cover-toggle[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.series-entry-actions .icon-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Always the column's full width, however long the titles in it are. */
+.series-picker {
+  width: 100%;
+}
+
+/* "Add to the … series" in the add form: a tick box beside its words, not above them. */
+.dialog-fields label.series-offer {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dialog-fields .series-offer input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* The History pop-up: one line per change, newest first. */
+.history-dialog {
+  position: relative;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 60vh;
+  margin: 16px 0 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.history-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-entry.undone .history-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.history-when {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.history-empty {
+  margin: 16px 0 0;
+  color: var(--text-muted);
+}
+
+/* What a title is about: under the cover preview in the add form… */
+.add-item-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-item-summary {
+  max-width: var(--cover-w, 160px);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.summary-source {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* …and in a small panel over the item pop-up, opened with About. */
+.about {
+  position: relative;
+}
+
+.about-button {
+  padding: 6px 4px;
+  font-size: 0.9rem;
+}
+
+.about-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  /* Opens leftwards from the button, which sits at the end of its row. */
+  right: 0;
+  z-index: 5;
+  width: min(340px, 70vw);
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  line-height: 1.45;
+}
+
+.about-panel p {
+  margin: 0;
+}
+
+.about-panel p + p {
+  margin-top: 8px;
+}
+
+/* Writing your own summary in the About panel. */
+.about-draft {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.about-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.about-write {
+  padding: 0 4px;
+  font-size: inherit;
+}
+
+/* Find series: suggested groups, each a tick box. */
+.find-series-dialog {
+  width: min(560px, 100%);
+}
+
+.find-series-status {
+  color: var(--text-muted);
+}
+
+.find-series-list {
+  display: grid;
+  gap: 6px;
+  max-height: 50vh;
+  margin: 12px 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.find-series-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.find-series-list input {
+  margin-top: 3px;
+}
+
+/* A card search just took Lena to glows gold for a moment, so the eye finds it. */
+@keyframes found-glow {
+  0%,
+  60% {
+    box-shadow:
+      0 0 0 3px var(--accent),
+      0 0 24px 6px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+:root .shelf-slot.just-found .cover {
+  animation: found-glow 2.5s ease-out;
+}
+
+/* Linking an item with a series or item on another shelf. */
+.link-across-shelves {
+  align-self: stretch;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.link-across-search {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.link-across-matches {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  list-style: none;
+}
+
+.link-across-matches button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.link-across-matches button:hover,
+.link-across-matches button:focus-visible {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.link-across-where,
+.link-across-none {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.link-across-none {
+  padding: 6px 8px;
+}
+
+/* A series spanning shelves lists each shelf's part under its name. */
+.series-shelf-heading {
+  margin: 14px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.find-series-heading {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.find-series-unchecked {
+  color: var(--danger);
+}
