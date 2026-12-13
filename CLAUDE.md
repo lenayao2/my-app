@@ -6,7 +6,7 @@
 - **Platform:** Web app (React + TypeScript + Vite), laptop first. The walk-in 3D hall uses three.js through `@react-three/fiber`.
 - **Data:** Saved in the browser: the library in localStorage, image files (references, own covers) in IndexedDB. Backup and restore to a file is the safety net.
 - **Outside services:** AniList and Open Library (no key), TVmaze, Steam, RAWG and Google Books. RAWG and Google Books keys live in `.env.local` (git-ignored); see `README.md`.
-- **Hosting:** Not putting it online. Don't suggest deploying it.
+- **Hosting:** Live at https://my-app-orcin-ten-56.vercel.app on Vercel, which redeploys every push to `main` of the private GitHub repo `lenayao2/my-app`. The hosted site has no API keys: anything named `VITE_` is readable in the built page, so keys stay in local `.env.local` only. Vercel's build type-checks test files too, so run `npm run build` before pushing.
 
 See `PLAN.md` for what is done, what is next, and why things are the way they are.
 

@@ -20,7 +20,7 @@ Everything is saved in your browser, on your own computer. Nothing is sent to a 
 
 ## Try it
 
-The app isn't hosted online. To try it, run it on your own computer (below), then open it in your browser. It works best on a laptop or desktop screen.
+Open **https://my-app-orcin-ten-56.vercel.app** in your browser. There's nothing to install or sign up for: you start with empty shelves, and your library is saved in your own browser, so nobody else sees it. It works best on a laptop or desktop screen.
 
 ## Run it from the code
 
