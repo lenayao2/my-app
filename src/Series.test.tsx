@@ -498,7 +498,8 @@ describe('one series across shelves', () => {
 })
 
 describe('stories across shelves found through AniList', () => {
-  const node = (id: number, english: string) => ({ id, title: { english, romaji: null }, synonyms: [] })
+  type FakeMedia = { id: number; title: { english: string; romaji: null }; synonyms: string[] }
+  const node = (id: number, english: string): FakeMedia => ({ id, title: { english, romaji: null }, synonyms: [] })
   const ANIME = node(10, 'Chainsaw Man')
   const MANGA = node(11, 'Chainsaw Man')
   const REZE = node(12, 'Chainsaw Man – The Movie: Reze Arc')
@@ -562,7 +563,6 @@ describe('stories across shelves found through AniList', () => {
         .filter(named)
         .map((each) => ({ ...each, format: FORMAT[each.id] }))
       const found = media.map((each) => ({
-        format: 'TV',
         ...each,
         countryOfOrigin: 'JP',
         startDate: { year: 2022 },
