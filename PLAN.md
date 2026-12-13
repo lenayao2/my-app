@@ -101,6 +101,7 @@ Why: right now this is scattered across one big master Google Doc (shows, anime,
 - 2026-12-09 — Find series no longer silently skips items when AniList is busy (it allows 30 questions a minute right now, and turns away bursts; its "slow down" can't be read by a web page). Questions are paced (a few at once, then one every 2 s), it waits only until AniList's minute is over, and what still can't be checked is named in the pop-up. **Not yet tried by Lena** (her 90-item Animation run took 12 min with 2 unchecked, before the speed-up below).
 - 2026-12-09 — Find series asks AniList less: up to 10 titles per question, each franchise walked once per session, and items remember their AniList entry (from Find series or an AniList suggestion), so later runs skip lookups (checked: second run of a small shelf asked 0 questions). **Not yet tried by Lena** — she will check next session.
 - 2026-12-13 — Online for anyone: https://my-app-orcin-ten-56.vercel.app (Vercel, updates on every push to `main`). Each visitor gets their own empty library saved in their own browser. Lena tried it in a Safari Private Window: her library stayed hidden, and a show she added survived a refresh.
+- 2026-12-13 — Runs without the old course folder: Node is copied into this project's `.tools/node` (git-ignored) and `.claude/launch.json` points there. Lena checked that her library still shows in Safari. The CS 124 course connections were also removed (none in Claude Code or claude.ai; the GitHub OAuth app revoked).
 
 ## Next
 
